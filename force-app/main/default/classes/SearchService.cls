@@ -1,8 +1,12 @@
 global with sharing class SearchService {
 
     global static List<Account> searchAccounts(String term) {
-        String q = 'SELECT Id, Name FROM Account WHERE Name LIKE \'%' + term + '%\'';
-        List<Account> results = Database.query(q);
+        Map<String, Object> binds = new Map<String, Object>{ 'term' => '%' + term + '%' };
+        List<Account> results = Database.queryWithBinds(
+            'SELECT Id, Name FROM Account WHERE Name LIKE :term',
+            binds,
+            AccessLevel.USER_MODE
+        );
         return results;
     }
 }
