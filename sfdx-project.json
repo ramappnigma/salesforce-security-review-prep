@@ -1,6 +1,6 @@
 {
   "packageDirectories": [{ "path": "force-app", "default": true }],
   "name": "salesforce-security-review-prep",
-  "namespace": "",
+  "namespace": "exsaas",
   "sourceApiVersion": "67.0"
 }
