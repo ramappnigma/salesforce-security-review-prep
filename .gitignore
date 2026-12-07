@@ -1,0 +1,4 @@
+node_modules/
+.sfdx/
+.sf/
+CodeAnalyzerReport.html
